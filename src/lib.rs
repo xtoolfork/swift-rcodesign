@@ -152,6 +152,11 @@ fn entitlement_scope(path: &str) -> Result<SettingsScope> {
             "entitlements path must be a normalized relative bundle path: {path}"
         ));
     }
+    // apple-bundles names nested bundles by their file-system relative path, which on Windows is
+    // `PlugIns\Widget.appex`; a scope spelled with `/` never matched, so extensions kept the
+    // entitlements they were built with instead of their profile's.
+    #[cfg(windows)]
+    let path = &path.replace('/', "\\");
     Ok(SettingsScope::Path(path.to_owned()))
 }
 
