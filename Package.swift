@@ -12,7 +12,7 @@ let rcodesignBinary: Target = {
         )
     }
     let url = env["XTOOL_RCODESIGN_URL"]
-        ?? "https://github.com/unkwnunkw0/xtool-windows/releases/download/windows-inputs-1/RCodesignBinary-windows-x64.artifactbundle.zip"
+        ?? "https://github.com/xtoolfork/xtool-windows/releases/download/windows-inputs-1/RCodesignBinary-windows-x64.artifactbundle.zip"
     let checksum = env["XTOOL_RCODESIGN_SHA256"]
         ?? "23a8433d3e7b7f41dc9122778380ba1cf032f3b8dcb1bff8592ef80c8e57c6eb"
     return .binaryTarget(name: "RCodesignBinary", url: url, checksum: checksum)
