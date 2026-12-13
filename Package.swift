@@ -3,17 +3,19 @@
 import PackageDescription
 
 #if os(Windows)
-// Built locally: `cargo build --release --target x86_64-pc-windows-msvc`, merged
-// with the windows-targets import libraries into one archive.
 let rcodesignBinary: Target = {
     let env = Context.environment
-    if let url = env["XTOOL_RCODESIGN_URL"], let checksum = env["XTOOL_RCODESIGN_SHA256"] {
-        return .binaryTarget(name: "RCodesignBinary", url: url, checksum: checksum)
+    if env["XTOOL_RCODESIGN_LOCAL"] == "1" {
+        return .binaryTarget(
+            name: "RCodesignBinary",
+            path: "out/RCodesignBinary.artifactbundle"
+        )
     }
-    return .binaryTarget(
-        name: "RCodesignBinary",
-        path: "out/RCodesignBinary.artifactbundle"
-    )
+    let url = env["XTOOL_RCODESIGN_URL"]
+        ?? "https://github.com/unkwnunkw0/xtool-windows/releases/download/windows-inputs-1/RCodesignBinary-windows-x64.artifactbundle.zip"
+    let checksum = env["XTOOL_RCODESIGN_SHA256"]
+        ?? "23a8433d3e7b7f41dc9122778380ba1cf032f3b8dcb1bff8592ef80c8e57c6eb"
+    return .binaryTarget(name: "RCodesignBinary", url: url, checksum: checksum)
 }()
 #else
 let rcodesignBinary: Target = .binaryTarget(
